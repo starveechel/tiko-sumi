@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Tiko &amp; Sumi · Shadow Bridges</title>
+<meta name="description" content="Guide Tiko and his shadow Sumi through 15 puzzles. Play solo or team up on one keyboard or touchscreen.">
+<meta name="theme-color" content="#21163e">
+<link rel="canonical" href="https://starveechel.github.io/tiko-sumi/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tiko &amp; Sumi · Shadow Bridges">
+<meta property="og:description" content="Guide Tiko and his shadow Sumi through 15 puzzles. Play solo or team up on one keyboard or touchscreen.">
+<meta property="og:url" content="https://starveechel.github.io/tiko-sumi/">
+<meta property="og:image" content="https://starveechel.github.io/tiko-sumi/cover.webp">
+<meta property="og:image:alt" content="Tiko and Sumi reaching for the same star across day and night.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="Nunito.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="world"></canvas>
+<div id="home">
+ <picture><source media="(max-aspect-ratio: 4/5)" srcset="mobile.webp"><img id="cover" src="cover.webp" alt="" fetchpriority="high"></picture>
+ <div id="logo"><div><b>Tiko</b><i>&amp;</i><b>Sumi</b></div><strong id="subtitle">Shadow Bridges</strong></div>
+ <div id="loading"><span id="loadingText">Loading…</span><div id="track" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100"><div id="fill"></div></div></div>
+ <div id="modes" hidden>
+  <button id="solo"><svg viewBox="0 0 40 40"><circle cx="20" cy="12" r="9"/><rect x="5" y="23" width="30" height="15" rx="7"/></svg><span></span></button>
+  <button id="duo"><svg viewBox="0 0 54 40"><circle cx="17" cy="12" r="9"/><rect x="2" y="23" width="30" height="15" rx="7"/><path d="M29 6a8 8 0 1 1 0 12q3-6 0-12M32 24q18-6 20 7 0 7-7 7H34q4-8-2-14"/></svg><span></span></button>
+ </div>
+ <button id="map" class="pill" hidden></button>
+ <button id="language" class="pill" hidden></button>
+ <button id="story" class="pill" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4Q5 1 8 3L21 11Q23 12 21 13L8 21Q5 23 5 20Z"/></svg><span></span></button>
+</div>
+<div id="cinema" hidden>
+ <video id="prologue" playsinline preload="none" disablepictureinpicture></video>
+ <button id="skip" class="pill"></button>
+</div>
+<main id="ui" hidden>
+<header>
+<button id="level" class="pill"><svg viewBox="0 0 32 32"><rect x="3" y="3" width="11" height="11" rx="3"/><rect x="18" y="3" width="11" height="11" rx="3"/><rect x="3" y="18" width="11" height="11" rx="3"/><rect x="18" y="18" width="11" height="11" rx="3"/></svg><span></span></button>
+<div id="hint" class="pill" role="status"></div>
+<div id="count" class="pill"><svg viewBox="0 0 40 40"><path d="M17 5Q20 -1 23 5L27 13L36 14Q42 15 37 20L31 26L32 35Q33 40 27 37L20 33L12 37Q7 40 8 34L9 26L3 20Q-2 15 4 14L13 13Z" fill="#ffcd31" stroke="#fff0a4" stroke-width="2"/></svg><span></span></div>
+<button id="pause" class="pill"><svg viewBox="0 0 32 32"><rect x="6" y="4" width="7" height="24" rx="3"/><rect x="19" y="4" width="7" height="24" rx="3"/></svg></button>
+</header>
+<footer>
+<button id="left"><svg viewBox="0 0 48 48"><path d="M24 6 Q28 3 28 10V16H40Q45 16 45 21V28Q45 33 40 33H28V39Q28 46 23 42L5 27Q2 24 6 21Z"/></svg><kbd>A</kbd></button>
+<button id="right"><svg viewBox="0 0 48 48"><path d="M24 6 Q28 3 28 10V16H40Q45 16 45 21V28Q45 33 40 33H28V39Q28 46 23 42L5 27Q2 24 6 21Z"/></svg><kbd>D</kbd></button>
+<button id="swap"><canvas width="112" height="112" aria-hidden="true"></canvas><span></span><svg viewBox="0 0 48 48"><path d="M8 16H39L29 7M40 32H9L19 41" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><canvas width="112" height="112" aria-hidden="true"></canvas><kbd>Space</kbd></button>
+<button id="jump"><svg viewBox="0 0 48 48"><path d="M24 6 Q28 3 28 10V16H40Q45 16 45 21V28Q45 33 40 33H28V39Q28 46 23 42L5 27Q2 24 6 21Z"/></svg><kbd>W</kbd></button>
+</footer>
+</main>
+<div id="overlay" hidden><section role="dialog" aria-modal="true" aria-labelledby="heading">
+<h1 id="heading"></h1><div id="body"></div><div id="actions"></div>
+</section></div>
+<script src="game.js"></script>
+</body></html>
+
